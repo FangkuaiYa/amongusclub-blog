@@ -8,16 +8,16 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "AmongUsClub",
-	subtitle: "Among Us 社区 · 开服与开发笔记",
+	title: "方块の聚会",
+	subtitle: "一个个人经历的分享小站 - 方块の翻译聚会",
 	lang: "zh_CN", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
-		hue: 350, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
+		hue: 35, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
 		fixed: false, // Hide the theme color picker for visitors
 	},
 	banner: {
 		enable: true,
-		src: "assets/images/amongus-banner.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+		src: "https://random-api.czl.net/pic/normal", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
 		position: "center", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
 		credit: {
 			enable: false, // Display the credit text of the banner image
@@ -53,20 +53,35 @@ export const navBarConfig: NavBarConfig = {
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "assets/images/amongus-avatar.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-	name: "FangkuaiYa",
-	bio: "Among Us 服务器维护者 · 记录开服、插件与社区日常",
+	avatar: "/uploads/26f9ac6e-4caa-4d95-a075-dc9614db5b56.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+	name: "方块吖~",
+	bio: "一个Among Us模组的汉化和开发者",
 	links: [
 		{
 			name: "GitHub",
 			icon: "fa6-brands:github",
 			url: "https://github.com/FangkuaiYa",
 		},
+		{
+			name: "Bilibili",
+			icon: "fa6-brands:bilibili",
+			url: "https://space.bilibili.com/3493146210077016",
+		},
+		{
+			name: "QQ群",
+			icon: "fa6-brands:qq",
+			url: "https://qm.qq.com/q/I0EHQoOXok",
+		},
+		{
+			name: "MCYH",
+			icon: "fa6-solid:globe",
+			url: "https://www.mcyh.cc",
+		},
 	],
 };
 
 export const licenseConfig: LicenseConfig = {
-	enable: false,
+	enable: true,
 	name: "CC BY-NC-SA 4.0",
 	url: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 };

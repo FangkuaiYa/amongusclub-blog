@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WebRTC 语音连接时序图</title>
+<style>
+  :root{
+    --page-bg:#f6f7f9;
+    --card-bg:#ffffff;
+    --card-border:#e5e7eb;
+    --text:#1f2937;
+    --muted:#6b7280;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --page-bg:#11151b;
+      --card-bg:#1b1f27;
+      --card-border:#2c333f;
+      --text:#e5e7eb;
+      --muted:#9aa4b2;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:24px 16px;
+    background:var(--page-bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+                "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    max-width:1180px;
+    margin:0 auto;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:20px 18px 14px;
+    box-shadow:0 6px 24px rgba(0,0,0,.06);
+  }
+  .card h2{
+    margin:0 0 4px;
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:.3px;
+  }
+  .card .hint{
+    margin:0 0 16px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .diagram{
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding-bottom:6px;
+  }
+  .diagram .mermaid{
+    display:block;
+    min-width:100%;
+    text-align:center;
+  }
+  .diagram .mermaid svg{
+    max-width:100%;
+    height:auto;
+  }
+  /* 兜底：mermaid 还没渲染时把源码显示出来，避免一片空白 */
+  .diagram .mermaid:not([data-processed="true"]){
+    white-space:pre;
+    text-align:left;
+    font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;
+    font-size:12px;
+    line-height:1.7;
+    color:var(--muted);
+    margin:0;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>WebRTC 语音连接时序图</h2>
+  <p class="hint">老成员 A ↔ 信令服务器 ↔ 新成员 B，含 STUN/TURN 媒体面打洞过程</p>
+
+  <div class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    participant A as 老成员 A
+    participant S as 信令服务器 (Socket.IO)
+    participant T as STUN/TURN (UDP)
+    participant B as 新成员 B
+
+    rect rgba(30,60,120,0.15)
+    Note over A,S: ① 信令连接（各自与服务器）
+    A->>S: Engine.IO 握手 (EIO)
+    S-->>A: clientPeerConfig {forceRelayOnly, iceServers}
+    B->>S: Engine.IO 握手
+    S-->>B: clientPeerConfig {forceRelayOnly, iceServers}
+    end
+
+    rect rgba(30,120,60,0.15)
+    Note over B,S: ② 进房（游戏状态触发）
+    B->>S: leave → id(身份) → join(lobbyCode, isHost)
+    S-->>B: setClients(成员表) + setHost
+    S-->>A: join(B的socketId, client)
+    end
+
+    rect rgba(140,90,20,0.15)
+    Note over A,B: ③ SDP 协商（A 是 initiator，经服务器中转）
+    A->>S: signal {to:B, type:offer, sdp, connectionId}
+    S->>B: signal {from:A, offer}
+    B->>S: signal {to:A, type:answer, sdp}
+    S->>A: signal {from:B, answer}
+    A->>S: signal {candidate} ×N
+    S->>B: signal {candidate} ×N
+    B->>S: signal {candidate} ×N
+    S->>A: signal {candidate} ×N
+    end
+
+    rect rgba(120,30,120,0.15)
+    Note over A,T: ④ 收集 + 打洞（媒体面，与服务器无关）
+    A->>T: STUN Binding
+    T-->>A: srflx (公网地址)
+    A->>T: TURN Allocate
+    T-->>A: relay (中继地址)
+    A->>B: 连通性检查 (STUN Binding ×候选对)
+    B->>A: 连通性检查
+    Note over A,B: 打洞成功 = P2P 直连<br/>双方对称 NAT = relay 对，媒体过 T
+    end
+
+    rect rgba(30,120,120,0.15)
+    Note over A,B: ⑤ 语音运行中
+    A<<-->>B: WebRTC 音频流 + DataChannel（P2P，房主经通道下发房间设置）
+    A->>S: VAD(talking)
+    S-->>B: VAD {activity, client, socketId}
+    S-->>A: setClients / setHost / setClient（成员与房主变更）
+    end
+</pre>
+  </div>
+</div>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  const isDark = window.matchMedia
+    && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: 'loose',
+    theme: isDark ? 'dark' : 'default',
+    fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif',
+    sequence: {
+      diagramMarginX: 20,
+      diagramMarginY: 12,
+      actorMargin: 60,
+      boxMargin: 10,
+      noteMargin: 10,
+      messageMargin: 38,
+      mirrorActors: true,
+      wrap: true,
+      wrapPadding: 12
+    }
+  });
+
+  try {
+    await mermaid.run({ querySelector: '.mermaid' });
+  } catch (err) {
+    console.error('Mermaid 渲染失败：', err);
+  }
+</script>
+</body>
+</html>

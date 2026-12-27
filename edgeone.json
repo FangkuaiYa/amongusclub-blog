@@ -2,5 +2,182 @@
   "buildCommand": "pnpm build",
   "installCommand": "pnpm install",
   "outputDirectory": "./dist",
-  "nodeVersion": "22.11.0"
+  "nodeVersion": "22.11.0",
+  "redirects": [
+    {
+      "source": "/archives",
+      "destination": "/archive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/",
+      "destination": "/archive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/fang-kuai-bei-jing-among-ussi-fu-fen-xiang",
+      "destination": "/posts/fang-kuai-bei-jing-among-ussi-fu-fen-xiang/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/fang-kuai-bei-jing-among-ussi-fu-fen-xiang/",
+      "destination": "/posts/fang-kuai-bei-jing-among-ussi-fu-fen-xiang/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/bettercrewlink-servershen-du-jie-xi",
+      "destination": "/posts/bettercrewlink-servershen-du-jie-xi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/bettercrewlink-servershen-du-jie-xi/",
+      "destination": "/posts/bettercrewlink-servershen-du-jie-xi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/liao-tian-shi",
+      "destination": "/posts/liao-tian-shi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/liao-tian-shi/",
+      "destination": "/posts/liao-tian-shi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/co-fi",
+      "destination": "/posts/co-fi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/co-fi/",
+      "destination": "/posts/co-fi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/AmongUsModdingInformation",
+      "destination": "/posts/amongusmoddinginformation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/AmongUsModdingInformation/",
+      "destination": "/posts/amongusmoddinginformation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/bettercrewlinkfu-wu-qi-da-jian-zhi-nan",
+      "destination": "/posts/bettercrewlinkfu-wu-qi-da-jian-zhi-nan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/bettercrewlinkfu-wu-qi-da-jian-zhi-nan/",
+      "destination": "/posts/bettercrewlinkfu-wu-qi-da-jian-zhi-nan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/town-of-us-wo-men-de-xiao-zhen-zhi-ye-jie-shao",
+      "destination": "/posts/town-of-us-wo-men-de-xiao-zhen-zhi-ye-jie-shao/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/town-of-us-wo-men-de-xiao-zhen-zhi-ye-jie-shao/",
+      "destination": "/posts/town-of-us-wo-men-de-xiao-zhen-zhi-ye-jie-shao/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/the-other-roles-v.4.8.0han-hua-fa-bu",
+      "destination": "/posts/the-other-roles-v480han-hua-fa-bu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/the-other-roles-v.4.8.0han-hua-fa-bu/",
+      "destination": "/posts/the-other-roles-v480han-hua-fa-bu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/theotherroles-gm-iamo-zu-zhi-ye-jie-shao",
+      "destination": "/posts/theotherroles-gm-iamo-zu-zhi-ye-jie-shao/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/theotherroles-gm-iamo-zu-zhi-ye-jie-shao/",
+      "destination": "/posts/theotherroles-gm-iamo-zu-zhi-ye-jie-shao/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/wo-men-de-xiao-zhen-v5.0.3-zhi-ye-jie-shao",
+      "destination": "/posts/wo-men-de-xiao-zhen-v503-zhi-ye-jie-shao/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/wo-men-de-xiao-zhen-v5.0.3-zhi-ye-jie-shao/",
+      "destination": "/posts/wo-men-de-xiao-zhen-v503-zhi-ye-jie-shao/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/wei-ming-ming-wen-zhang-l9r9P4un",
+      "destination": "/posts/wei-ming-ming-wen-zhang-l9r9p4un/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/wei-ming-ming-wen-zhang-l9r9P4un/",
+      "destination": "/posts/wei-ming-ming-wen-zhang-l9r9p4un/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/wei-ming-ming-wen-zhang",
+      "destination": "/posts/wei-ming-ming-wen-zhang/",
+      "statusCode": 301
+    },
+    {
+      "source": "/archives/wei-ming-ming-wen-zhang/",
+      "destination": "/posts/wei-ming-ming-wen-zhang/",
+      "statusCode": 301
+    },
+    {
+      "source": "/upload/:file",
+      "destination": "/uploads/:file",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories",
+      "destination": "/archive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories/",
+      "destination": "/archive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories/default",
+      "destination": "/archive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tags",
+      "destination": "/archive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tags/",
+      "destination": "/archive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tags/halo",
+      "destination": "/archive/",
+      "statusCode": 301
+    }
+  ]
 }
