@@ -35,16 +35,6 @@
       "statusCode": 301
     },
     {
-      "source": "/archives/liao-tian-shi",
-      "destination": "/posts/liao-tian-shi/",
-      "statusCode": 301
-    },
-    {
-      "source": "/archives/liao-tian-shi/",
-      "destination": "/posts/liao-tian-shi/",
-      "statusCode": 301
-    },
-    {
       "source": "/archives/co-fi",
       "destination": "/posts/co-fi/",
       "statusCode": 301

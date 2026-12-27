@@ -84,12 +84,12 @@ Node.js：22.11.0
 
 ## 从 Halo 迁移
 
-- 原 12 篇 Halo 文章已迁移为 Markdown。
+- 原 11 篇 Halo 文章已迁移为 Markdown。
 - 文章中的本地图片、二维码、`bcl_lct.html` 对话时序图和 `.bat` 文件已迁移到 `public/uploads/`。
 - 文章封面、站点横幅仍使用 `https://random-api.czl.net/pic/normal` 随机图片。
 - 原站 `鲁ICP备2026010744号-1` 已写入页脚。
-- 原站的 Halo 评论系统和“聊天室”依赖评论组件，目前的 Fuwari 静态站没有接入评论服务；文章正文和标题已迁移。
-- `edgeone.json` 配置了 12 篇旧 `/archives/...` 文章地址到新 `/posts/.../` 地址的 301 重定向。
+- 原站的 Halo 评论系统依赖评论组件，目前的 Fuwari 静态站没有接入评论服务；文章正文和标题已迁移。
+- `edgeone.json` 配置了 11 篇旧 `/archives/...` 文章地址到新 `/posts/.../` 地址的 301 重定向。
 
 ## 自定义
 
