@@ -1,9 +1,9 @@
-# About
-This is the demo site for [Fuwari](https://github.com/saicaca/fuwari).
+# 关于
 
-::github{repo="saicaca/fuwari"}
+这里是 **AmongUsClub** 的个人博客，记录 Among Us 服务端的搭建、维护与插件开发，也会放一些社区公告和日常折腾。
 
-> ### Sources of images used in this site
-> - [Unsplash](https://unsplash.com/)
-> - [星と少女](https://www.pixiv.net/artworks/108916539) by [Stella](https://www.pixiv.net/users/93273965)
-> - [Rabbit - v1.4 Showcase](https://civitai.com/posts/586908) by [Rabbit_YourMajesty](https://civitai.com/user/Rabbit_YourMajesty)
+- 站点：[amongusclub.cn](https://amongusclub.cn)
+- GitHub：[FangkuaiYa](https://github.com/FangkuaiYa)
+- 博客源码：[amongusclub-blog](https://github.com/FangkuaiYa/amongusclub-blog)
+
+> 本站使用 [Fuwari](https://github.com/saicaca/fuwari) 构建，部署在 EdgeOne Pages。
