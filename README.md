@@ -1,5 +1,7 @@
 # AmongUsClub Blog
 
+![AmongUsClub Blog 首页预览](docs/preview.png)
+
 基于 [Fuwari](https://github.com/saicaca/fuwari) 的静态个人博客，部署目标是 EdgeOne Pages。
 
 - 正式域名：<https://amongusclub.cn>
